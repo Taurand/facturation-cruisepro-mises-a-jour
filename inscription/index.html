@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.supabase.co; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Inscription à une visite de navire — Cruisepro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="carte">
+    <header class="haut"><img class="logo" src="logo-cruisepro.png" alt="Cruisepro"></header>
+    <div id="photo" class="photo cache"></div>
+    <div class="contenu">
+      <div id="chargement" class="message">Chargement de la visite…</div>
+
+      <div id="erreur-visite" class="message erreur cache"></div>
+
+      <section id="visite" class="cache">
+        <p class="surtitre">Invitation · Visite de navire</p>
+        <h1 id="titre"></h1>
+        <div class="infos" id="infos"></div>
+        <p class="invitation" id="invitation"></p>
+      </section>
+
+      <div id="fermee" class="message attention cache"></div>
+
+      <form id="formulaire" class="cache" novalidate>
+        <h2>Vos informations</h2>
+        <div class="grille">
+          <div class="champ"><label for="nom">Nom</label><input id="nom" autocomplete="family-name" required maxlength="80"></div>
+          <div class="champ"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" required maxlength="80"></div>
+          <div class="champ"><label for="agence">Agence de voyages</label><input id="agence" autocomplete="organization" required maxlength="120"></div>
+          <div class="champ"><label for="nationalite">Nationalité</label><input id="nationalite" required maxlength="60" list="liste-nat"></div>
+          <div class="champ"><label for="date_naissance">Date de naissance</label><input id="date_naissance" type="date" required></div>
+          <div class="champ"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required maxlength="120"></div>
+          <div class="champ"><label for="telephone">Téléphone</label><input id="telephone" type="tel" autocomplete="tel" required maxlength="30"></div>
+        </div>
+        <h2>Pièce d'identité</h2>
+        <p class="aide">Elle doit être valide le jour de la visite et présentée à l'embarquement.</p>
+        <div class="grille">
+          <div class="champ"><label for="type_piece">Type de pièce</label>
+            <select id="type_piece" required><option value="">Choisir…</option><option>PASSEPORT</option><option>CARTE D'IDENTITÉ</option></select></div>
+          <div class="champ"><label for="numero_piece">Numéro de la pièce</label><input id="numero_piece" required maxlength="40" autocomplete="off"></div>
+          <div class="champ"><label for="expiration_piece">Date d'expiration</label><input id="expiration_piece" type="date" required></div>
+        </div>
+        <datalist id="liste-nat"><option value="FRANCAISE"></option><option value="FRANCAIS"></option><option value="BELGE"></option><option value="SUISSE"></option><option value="ITALIENNE"></option><option value="ESPAGNOLE"></option></datalist>
+        <label class="accord"><input type="checkbox" id="accord" required>
+          <span>J'accepte que ces informations soient utilisées par Cruisepro et transmises à la compagnie maritime uniquement pour l'organisation de cette visite.</span></label>
+        <div id="erreur-form" class="message erreur cache"></div>
+        <button type="submit" id="envoyer">Je m'inscris</button>
+      </form>
+
+      <section id="merci" class="cache">
+        <div class="coche">✓</div>
+        <h1>Votre inscription est confirmée</h1>
+        <p id="texte-merci"></p>
+        <p class="aide">Vous pouvez fermer cette page.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="pied">Cruisepro · Société Cruiseline SAM · Monaco</footer>
+  <script src="config.js"></script>
+  <script src="inscription.js"></script>
+</body>
+</html>
