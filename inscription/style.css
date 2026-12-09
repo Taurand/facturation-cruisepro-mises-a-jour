@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: 16px; color: #1c2733;
+  background: linear-gradient(160deg, #0b2545 0%, #13315c 55%, #0e7c86 100%); padding: 28px 14px; }
+.cache { display: none !important; }
+.carte { max-width: 760px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.haut { padding: 18px 28px; border-bottom: 3px solid #E8652C; }
+.logo { height: 42px; display: block; }
+.photo img { display: block; width: 100%; max-height: 340px; object-fit: cover; }
+.contenu { padding: 26px 28px 30px; }
+.surtitre { margin: 0 0 4px; color: #0e7c86; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 12px; }
+h1 { margin: 0 0 12px; font-size: 27px; color: #0b2545; line-height: 1.2; }
+h2 { margin: 26px 0 4px; font-size: 17px; color: #0b2545; }
+.infos { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 16px; }
+.infos span { background: #e3f4f5; color: #0b2545; padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 14px; }
+.invitation { white-space: pre-line; line-height: 1.55; color: #33404d; margin: 0 0 6px; }
+.aide { margin: 0 0 12px; color: #5b6b7c; font-size: 14px; }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 12px; }
+.champ { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.champ label { font-size: 13px; font-weight: 600; color: #5b6b7c; }
+input, select { font: inherit; color: inherit; border: 1px solid #cfd8e2; border-radius: 8px; padding: 10px 12px; background: #fff; width: 100%; min-height: 44px; }
+input:focus, select:focus { outline: 3px solid rgba(14,124,134,.22); border-color: #0e7c86; }
+.invalide { border-color: #c0392b !important; background: #fbeaea !important; }
+.accord { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 16px; font-size: 14px; color: #33404d; line-height: 1.45; cursor: pointer; }
+.accord input { width: 20px; height: 20px; min-height: 0; margin-top: 1px; flex: none; accent-color: #0e7c86; }
+.accord input.invalide { outline: 2px solid #c0392b; }
+button { font: inherit; width: 100%; border: none; border-radius: 10px; padding: 14px; background: #E8652C; color: #fff; font-weight: 700; font-size: 17px; cursor: pointer; }
+button:hover { filter: brightness(1.06); }
+button:disabled { opacity: .6; cursor: wait; }
+.message { padding: 14px 16px; border-radius: 10px; background: #f4f6f9; color: #33404d; line-height: 1.45; }
+.message.erreur { background: #fbeaea; color: #c0392b; margin-bottom: 14px; }
+.message.attention { background: #fdf3e1; color: #8a5a12; font-weight: 600; margin-top: 16px; }
+#merci { text-align: center; padding: 20px 0 6px; }
+#merci p { line-height: 1.55; color: #33404d; }
+.coche { width: 66px; height: 66px; margin: 0 auto 14px; border-radius: 50%; background: #e5f5ec; color: #1f8a4c; font-size: 36px; display: grid; place-items: center; font-weight: 700; }
+.pied { text-align: center; color: rgba(255,255,255,.75); font-size: 13px; margin-top: 18px; }
+@media (max-width: 600px) {
+  .grille { grid-template-columns: 1fr; }
+  .contenu { padding: 20px 18px 24px; }
+  h1 { font-size: 23px; }
+}
