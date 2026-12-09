@@ -18,7 +18,8 @@
     if (jeton === 'demo') {
       await new Promise((ok) => setTimeout(ok, 300));
       return fonction === 'visite_publique'
-        ? { marque: 'Celebrity', navire: 'Xcel', date_visite: '2027-06-04', ville: 'Nice', texte_invitation: null, photo_url: null, ouvertes: true, places_restantes: 48 }
+        ? { marque: 'Celebrity', navire: 'Xcel', date_visite: '2027-06-04', ville: 'Nice', texte_invitation: null, photo_url: null, ouvertes: true, places_restantes: 48,
+            passeport_obligatoire: new URLSearchParams(location.search).has('passeport') }
         : { ok: true };
     }
     const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/${fonction}`, {
@@ -68,6 +69,13 @@
       img.src = visite.photo_url; img.alt = `Le ${navire}`;
       $('photo').appendChild(img);
       montrer('photo');
+    }
+    if (visite.passeport_obligatoire) {
+      // Seul le passeport est accepté pour cette visite
+      const choix = $('type_piece');
+      [...choix.options].filter((o) => o.value && o.value !== 'PASSEPORT').forEach((o) => o.remove());
+      choix.value = 'PASSEPORT';
+      $('aide-piece').innerHTML = '<b>Un passeport est obligatoire pour cette visite</b> (la carte d\'identité n\'est pas acceptée). Il doit être valide le jour de la visite et présenté à l\'embarquement.';
     }
     montrer('visite');
     if (!visite.ouvertes) {
